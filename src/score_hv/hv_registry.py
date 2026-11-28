@@ -13,6 +13,7 @@ from score_hv.harvesters.daily_bfg import DailyBFGConfig, DailyBFGHv
 from score_hv.harvesters.soca_diags import SOCADiagsConfig, SOCADiagsHv
 from score_hv.harvesters.gsi_satellite_radiance_channel import GSISatelliteRadianceChannelConfig, GSISatelliteRadianceChannelHv
 from score_hv.harvesters.gsi_conventional_obs import GSIConvObsConfig, GSIConvObsHv
+from score_hv.harvesters.gsi_obs_summary import GSIObsSummaryConfig, GSIObsSummaryHv
 from score_hv.harvesters.ioda_meta_netcdf import IodaMetaCfg, IodaMetaHv
 from score_hv.harvesters.wod_insitu_meta_netcdf import WodInsituMetaCfg, WodInsituMetaHv
 from score_hv.harvesters.ozone_meta_netcdf import OzoneMetaCfg, OzoneMetaHv
@@ -26,6 +27,7 @@ DAILY_BFG = 'daily_bfg'
 SOCA_DIAGS = 'soca_diags'
 GSI_SATELLITE_RADIANCE_CHANNEL = 'gsi_satellite_radiance_channel'
 GSI_CONVENTIONAL_OBS = 'gsi_conventional_obs'
+GSI_OBS_SUMMARY = 'gsi_obs_summary'
 IODA_META_NETCDF = 'ioda_meta_netcdf'
 WOD_INSITU_META_NETCDF = 'wod_insitu_meta_netcdf'
 OZONE_META_NETCDF = 'ozone_meta_netcdf'
@@ -72,6 +74,12 @@ harvester_registry = {INNOV_NETCDF: Harvester(
                           'the GSI analysis fit files',
                           GSIConvObsConfig,
                           GSIConvObsHv
+                          ),
+                      GSI_OBS_SUMMARY: Harvester(
+                          'Per obs type counts, penalties and qc rejections '
+                          'by outer loop from the GSI gsistat file',
+                          GSIObsSummaryConfig,
+                          GSIObsSummaryHv
                           ),
                       IODA_META_NETCDF: Harvester(
                           'meta data contained in ioda formatted netcdf files',
