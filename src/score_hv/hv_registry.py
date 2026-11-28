@@ -16,6 +16,7 @@ from score_hv.harvesters.gsi_conventional_obs import GSIConvObsConfig, GSIConvOb
 from score_hv.harvesters.ioda_meta_netcdf import IodaMetaCfg, IodaMetaHv
 from score_hv.harvesters.wod_insitu_meta_netcdf import WodInsituMetaCfg, WodInsituMetaHv
 from score_hv.harvesters.ozone_meta_netcdf import OzoneMetaCfg, OzoneMetaHv
+from score_hv.harvesters.gsi_ozone import GSIOzoneConfig, GSIOzoneHv
 
 NAMED_TUPLES_LIST = 'tuples_list'
 PANDAS_DATAFRAME = 'pandas_dataframe'
@@ -29,6 +30,7 @@ GSI_CONVENTIONAL_OBS = 'gsi_conventional_obs'
 IODA_META_NETCDF = 'ioda_meta_netcdf'
 WOD_INSITU_META_NETCDF = 'wod_insitu_meta_netcdf'
 OZONE_META_NETCDF = 'ozone_meta_netcdf'
+GSI_OZONE = 'gsi_ozone'
 
 Harvester = namedtuple('Harvester', ('name', 'config_handler', 'data_parser'),)
 
@@ -86,4 +88,9 @@ harvester_registry = {INNOV_NETCDF: Harvester(
                           'meta data in netcdf files containing ozone data',
                           OzoneMetaCfg,
                           OzoneMetaHv),
+                      GSI_OZONE: Harvester(
+                          'Ozone o-g statistics by sensor, level and outer '
+                          'loop from the GSI gsistat file',
+                          GSIOzoneConfig,
+                          GSIOzoneHv),
                       }
